@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarvam AI · Bhanu Kumar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --sand:    #f5f0e8;
+  --sand2:   #ede6d8;
+  --parch:   #f9f6f0;
+  --ink:     #1a1410;
+  --ink2:    #3d3228;
+  --ink3:    #6b5d50;
+  --ink4:    #9c8e82;
+  --saffron: #e8650a;
+  --saf2:    #c9530a;
+  --saflit:  rgba(232,101,10,0.06);
+  --teal:    #1a6b6b;
+  --tealglo: rgba(26,107,107,0.10);
+  --line:    rgba(26,20,16,0.10);
+  --line2:   rgba(26,20,16,0.06);
+  --white:   #ffffff;
+  --r:       4px;
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:64px;}
+body{
+  background:var(--parch);color:var(--ink);
+  font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:16px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-top:56px;
+}
+
+/* progress bar */
+.rbar{position:fixed;top:0;left:0;height:2px;width:0%;background:var(--saffron);z-index:1000;transition:width 0.1s linear;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  background:rgba(249,246,240,0.93);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:0 clamp(16px,5vw,64px);
+  height:56px;display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{
+  font-family:'Fraunces',serif;font-size:17px;font-weight:600;
+  color:var(--ink);letter-spacing:-0.02em;
+  display:flex;align-items:center;gap:10px;white-space:nowrap;
+}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:var(--saffron);flex-shrink:0;}
+.nav-links{display:flex;gap:clamp(14px,2vw,28px);align-items:center;}
+.nav-links a{
+  font-size:13px;font-weight:500;color:var(--ink3);
+  text-decoration:none;transition:color .2s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--saffron);}
+.nav-cta{
+  background:var(--saffron)!important;color:var(--white)!important;
+  padding:7px 16px;border-radius:var(--r);font-weight:600!important;
+  transition:background .2s!important;
+}
+.nav-cta:hover{background:var(--saf2)!important;}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;flex-shrink:0;}
+.nav-hamburger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:all .3s;}
+.mobile-menu{
+  display:none;position:fixed;top:56px;left:0;right:0;
+  background:var(--parch);border-bottom:1px solid var(--line);
+  padding:20px clamp(16px,5vw,64px);
+  flex-direction:column;gap:4px;z-index:899;
+}
+.mobile-menu a{
+  font-size:15px;font-weight:500;color:var(--ink2);text-decoration:none;
+  padding:10px 0;border-bottom:1px solid var(--line2);
+}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu.open{display:flex;}
+
+/* ── HERO ── */
+.hero{
+  padding-top:clamp(48px,7vw,80px);
+  padding-bottom:clamp(48px,7vw,80px);
+  padding-left:clamp(16px,5vw,64px);
+  padding-right:clamp(16px,5vw,64px);
+  max-width:1100px;
+  margin-left:auto;
+  margin-right:auto;
+  display:grid;grid-template-columns:1fr 300px;gap:clamp(32px,5vw,64px);align-items:start;
+}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:600;letter-spacing:0.12em;
+  color:var(--saffron);text-transform:uppercase;margin-bottom:20px;
+}
+.hero-kicker span{width:24px;height:1px;background:var(--saffron);display:inline-block;}
+.hero h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(34px,5vw,60px);
+  font-weight:400;line-height:1.08;letter-spacing:-0.025em;
+  color:var(--ink);margin-bottom:22px;
+}
+.hero h1 em{font-style:italic;color:var(--saffron);font-weight:300;}
+.hero-sub{
+  font-size:clamp(15px,1.6vw,17px);color:var(--ink3);
+  line-height:1.72;max-width:520px;margin-bottom:32px;font-weight:300;
+}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-pri{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ink);color:var(--white);
+  padding:11px 22px;border-radius:var(--r);
+  font-size:14px;font-weight:600;text-decoration:none;transition:background .2s;
+}
+.btn-pri:hover{background:var(--ink2);}
+.btn-sec{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--ink2);
+  padding:10px 20px;border-radius:var(--r);
+  border:1px solid var(--line);
+  font-size:14px;font-weight:500;text-decoration:none;
+  transition:border-color .2s,color .2s;
+}
+.btn-sec:hover{border-color:var(--ink3);color:var(--ink);}
+
+/* hero panel — NO reveal class, always visible */
+.hero-panel{
+  background:var(--sand);border:1px solid var(--line);
+  border-radius:8px;padding:24px;
+  position:sticky;top:76px;
+  margin-top:clamp(48px,7vw,80px);
+}
+.panel-label{
+  font-size:10px;font-weight:700;letter-spacing:0.12em;
+  color:var(--ink4);text-transform:uppercase;
+  margin-bottom:18px;padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.panel-stat{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line2);}
+.panel-stat:last-of-type{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.stat-n{
+  font-family:'Fraunces',serif;font-size:28px;font-weight:600;
+  color:var(--ink);line-height:1;margin-bottom:5px;letter-spacing:-0.03em;
+}
+.stat-d{font-size:12px;color:var(--ink3);line-height:1.45;}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 clamp(16px,5vw,64px);}
+.section{padding:clamp(44px,6vw,72px) 0;border-top:1px solid var(--line);}
+.sec-header{margin-bottom:36px;display:flex;align-items:baseline;gap:14px;}
+.sec-num{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--ink4);letter-spacing:0.08em;flex-shrink:0;padding-top:3px;
+}
+.sec-title{
+  font-family:'Fraunces',serif;
+  font-size:clamp(20px,3vw,28px);
+  font-weight:400;color:var(--ink);letter-spacing:-0.02em;line-height:1.2;
+}
+.sec-title em{font-style:italic;color:var(--saffron);font-weight:300;}
+
+/* ── AUDIT ── */
+.audit-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.audit-card{
+  background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:22px;
+}
+.audit-card.problem{border-left:3px solid var(--saf2);}
+.audit-card.fixed{border-left:3px solid var(--teal);}
+.audit-tag{
+  font-size:10px;font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;margin-bottom:10px;
+  display:inline-block;padding:3px 8px;border-radius:2px;
+}
+.audit-card.problem .audit-tag{background:rgba(201,83,10,0.10);color:var(--saf2);}
+.audit-card.fixed .audit-tag{background:var(--tealglo);color:var(--teal);}
+.audit-card h4{
+  font-family:'Fraunces',serif;font-size:15px;font-weight:400;
+  color:var(--ink);margin-bottom:8px;letter-spacing:-0.01em;
+}
+.audit-card p{font-size:14px;color:var(--ink3);line-height:1.65;}
+.audit-copy{
+  font-size:14px;font-style:italic;color:var(--ink2);
+  margin-top:12px;padding:11px;background:rgba(26,20,16,0.04);
+  border-radius:4px;line-height:1.55;
+}
+
+/* ── PERSONAS ── */
+.persona-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.ptab{
+  font-size:13px;font-weight:500;color:var(--ink3);
+  padding:7px 16px;border-radius:20px;
+  border:1px solid var(--line);background:transparent;
+  cursor:pointer;transition:all .2s;
+}
+.ptab.active{background:var(--ink);color:var(--white);border-color:var(--ink);}
+.ptab:hover:not(.active){border-color:var(--ink3);color:var(--ink);}
+.persona-pane{display:none;}
+.persona-pane.active{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.p-card{background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:22px;}
+.p-card-label{
+  font-size:10px;font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--ink4);margin-bottom:8px;
+}
+.p-card h4{
+  font-family:'Fraunces',serif;font-size:16px;font-weight:400;
+  color:var(--ink);margin-bottom:10px;letter-spacing:-0.015em;
+}
+.p-card p{font-size:14px;color:var(--ink3);line-height:1.65;}
+.p-card ul{padding-left:16px;margin-top:8px;}
+.p-card ul li{font-size:14px;color:var(--ink3);margin-bottom:6px;line-height:1.55;}
+.p-tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.p-tag{
+  font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;
+  background:var(--saflit);color:var(--saffron);
+  border:1px solid rgba(232,101,10,0.2);
+}
+.p-tag.teal{background:var(--tealglo);color:var(--teal);border-color:rgba(26,107,107,0.2);}
+
+/* ── GTM BRIEF ── */
+.gtm-row{display:grid;grid-template-columns:180px 1fr;gap:28px;margin-bottom:24px;align-items:start;}
+.gtm-row:last-child{margin-bottom:0;}
+.gtm-label{
+  font-size:11px;font-weight:700;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--ink4);padding-top:3px;
+}
+.gtm-body p{font-size:15px;color:var(--ink2);line-height:1.72;}
+.gtm-body strong{color:var(--ink);}
+.gtm-divider{height:1px;background:var(--line2);margin:0 0 24px;}
+
+/* ── COPY SAMPLES ── */
+.copy-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.ctab{
+  font-size:13px;font-weight:500;color:var(--ink3);
+  padding:7px 16px;border-radius:3px;
+  border:1px solid var(--line);background:transparent;cursor:pointer;transition:all .2s;
+}
+.ctab.active{background:var(--saffron);color:var(--white);border-color:var(--saffron);}
+.ctab:hover:not(.active){border-color:var(--ink3);color:var(--ink);}
+.copy-pane{display:none;}
+.copy-pane.active{display:block;}
+.copy-block{
+  background:var(--sand);border:1px solid var(--line);
+  border-radius:6px;padding:26px 28px;margin-bottom:14px;
+}
+.copy-block-label{
+  font-size:10px;font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--ink4);margin-bottom:12px;
+}
+.copy-block h4{
+  font-family:'Fraunces',serif;font-size:19px;font-weight:400;
+  color:var(--ink);margin-bottom:10px;letter-spacing:-0.015em;line-height:1.3;
+}
+.copy-block p{font-size:15px;color:var(--ink3);line-height:1.72;}
+.cta-line{margin-top:14px;font-size:14px;font-weight:600;color:var(--saffron);}
+.copy-note{font-size:12px;color:var(--ink4);font-style:italic;margin-top:8px;line-height:1.5;}
+
+/* ── FEEDBACK ── */
+.feedback-card{
+  background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:24px;
+  display:grid;grid-template-columns:40px 1fr;gap:18px;align-items:start;margin-bottom:14px;
+}
+.ficon{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.ficon.a{background:rgba(26,107,107,0.12);}
+.ficon.b{background:var(--saflit);}
+.ficon.c{background:rgba(26,107,107,0.08);}
+.feedback-card h4{
+  font-family:'Fraunces',serif;font-size:16px;font-weight:400;
+  color:var(--ink);margin-bottom:8px;letter-spacing:-0.01em;
+}
+.feedback-card p{font-size:14px;color:var(--ink3);line-height:1.65;}
+.flow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;}
+.fstep{font-size:11px;font-weight:600;padding:4px 10px;border-radius:2px;background:rgba(26,20,16,0.05);color:var(--ink2);}
+.farr{font-size:11px;color:var(--ink4);}
+
+/* ── CALLOUT ── */
+.callout{
+  background:var(--saflit);border:1px solid rgba(232,101,10,0.15);
+  border-radius:6px;padding:18px 22px;margin:18px 0;
+  font-size:14px;color:var(--ink2);line-height:1.65;
+}
+.callout strong{color:var(--saffron);}
+
+/* ── WORK CARDS ── */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.wcard{
+  display:block;text-decoration:none;
+  background:var(--sand);border:1px solid var(--line);
+  border-radius:6px;padding:20px;
+  transition:border-color .2s,transform .2s;position:relative;overflow:hidden;
+}
+.wcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--saffron);transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.wcard:hover{border-color:rgba(232,101,10,0.3);transform:translateY(-2px);}
+.wcard:hover::before{transform:scaleX(1);}
+.wcard-tag{font-size:11px;font-weight:600;color:var(--ink4);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;}
+.wcard h4{font-family:'Fraunces',serif;font-size:15px;font-weight:400;color:var(--ink);margin-bottom:7px;letter-spacing:-0.01em;line-height:1.3;}
+.wcard p{font-size:13px;color:var(--ink3);line-height:1.6;}
+.wcard-arr{
+  position:absolute;bottom:18px;right:18px;
+  font-size:14px;color:var(--saffron);opacity:0;
+  transition:opacity .2s,transform .2s;
+}
+.wcard:hover .wcard-arr{opacity:1;transform:translateX(4px);}
+
+/* ── SIGNATURE ── */
+.sig{
+  padding:clamp(44px,6vw,68px) 0;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;
+}
+.sig-name{
+  font-family:'Fraunces',serif;
+  font-size:clamp(26px,3.5vw,36px);
+  font-weight:400;color:var(--ink);letter-spacing:-0.03em;margin-bottom:6px;
+}
+.sig-name em{font-style:italic;color:var(--saffron);}
+.sig-det{font-size:14px;color:var(--ink3);}
+.sig-det a{color:var(--ink3);text-decoration:none;}
+.sig-det a:hover{color:var(--saffron);}
+.sig-btns{display:flex;gap:10px;flex-wrap:wrap;}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .nav-links{display:none;}
+  .nav-hamburger{display:flex;}
+}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;}
+  /* panel goes horizontal on tablet */
+  .hero-panel{
+    position:static;
+    display:flex;flex-wrap:wrap;gap:0;padding:16px;
+  }
+  .panel-label{width:100%;margin-bottom:12px;padding-bottom:10px;}
+  .panel-stat{
+    flex:1 1 140px;border-bottom:none;
+    border-right:1px solid var(--line2);
+    margin-bottom:0;padding:8px 16px;
+  }
+  .panel-stat:last-of-type{border-right:none;}
+  .audit-grid{grid-template-columns:1fr;}
+  .persona-pane.active{grid-template-columns:1fr;}
+  .work-grid{grid-template-columns:1fr 1fr;}
+  .gtm-row{grid-template-columns:1fr;gap:6px;}
+  .sig{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:560px){
+  .hero-panel{flex-direction:column;}
+  .panel-stat{border-right:none;border-bottom:1px solid var(--line2);padding:10px 0;}
+  .panel-stat:last-of-type{border-bottom:none;}
+  .work-grid{grid-template-columns:1fr;}
+  .feedback-card{grid-template-columns:1fr;}
+  .ficon{display:none;}
+}
+@media(min-width:1280px){
+  .hero-panel{min-width:300px;}
+}
+</style>
+</head>
+<body>
+
+<div class="rbar" id="rbar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-dot"></span>
+    Bhanu &middot; Sarvam
+  </div>
+  <div class="nav-links">
+    <a href="#audit">Messaging</a>
+    <a href="#personas">Personas</a>
+    <a href="#gtm">GTM Brief</a>
+    <a href="#copy">Copy</a>
+    <a href="#feedback">Feedback Loop</a>
+    <a href="#work">Other Work</a>
+    <a href="mailto:bhanukumar0902@gmail.com" class="nav-cta">Get in touch</a>
+  </div>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#audit" onclick="toggleMenu()">Messaging Audit</a>
+  <a href="#personas" onclick="toggleMenu()">Personas</a>
+  <a href="#gtm" onclick="toggleMenu()">GTM Brief</a>
+  <a href="#copy" onclick="toggleMenu()">Copy Samples</a>
+  <a href="#feedback" onclick="toggleMenu()">Feedback Loop</a>
+  <a href="#work" onclick="toggleMenu()">Other Work</a>
+  <a href="mailto:bhanukumar0902@gmail.com">bhanukumar0902@gmail.com</a>
+</div>
+
+<!-- HERO -->
+<div class="hero wrap">
+  <div>
+    <div class="hero-kicker"><span></span>Proof of Work &middot; Sarvam AI</div>
+    <h1>
+      Good models don't<br>
+      sell themselves.<br>
+      <em>Good GTM does.</em>
+    </h1>
+    <p class="hero-sub">
+      Saaras handles ASR across 22 Indian languages. Bulbul produces speech that actually sounds like it's from here. The 30B and 105B models were trained from scratch, not fine-tuned on someone else's base. The technical foundation is solid. What I want to dig into here is where the go-to-market story hasn't caught up with the product yet, and what I'd do about it.
+    </p>
+    <div class="hero-btns">
+      <a href="mailto:bhanukumar0902@gmail.com" class="btn-pri">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://drive.google.com/file/d/1hSGdyx-nC1bVGtiydTvZmWfCejqB2R8B/view" target="_blank" rel="noopener" class="btn-sec">Full resume &#8594;</a>
+    </div>
+  </div>
+
+  <!-- NO reveal class on panel so it's always visible -->
+  <div class="hero-panel">
+    <div class="panel-label">What this covers</div>
+    <div class="panel-stat">
+      <div class="stat-n">01</div>
+      <div class="stat-d">Where the current developer messaging is leaving conversion on the table</div>
+    </div>
+    <div class="panel-stat">
+      <div class="stat-n">02</div>
+      <div class="stat-d">Three personas building on the API and what each one actually needs to hear</div>
+    </div>
+    <div class="panel-stat">
+      <div class="stat-n">03</div>
+      <div class="stat-d">How I'd think about developer acquisition for Model API right now</div>
+    </div>
+    <div class="panel-stat">
+      <div class="stat-n">04</div>
+      <div class="stat-d">Rewritten copy for two very different API audiences</div>
+    </div>
+    <div class="panel-stat">
+      <div class="stat-n">05</div>
+      <div class="stat-d">How to turn customer complaints into research tickets that actually get actioned</div>
+    </div>
+  </div>
+</div>
+
+<!-- MESSAGING AUDIT -->
+<section class="section" id="audit">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="sec-num">01 /</div>
+      <h2 class="sec-title">Messaging audit: <em>where the story stalls</em></h2>
+    </div>
+    <p class="reveal" style="max-width:580px;color:var(--ink3);font-size:15px;margin-bottom:24px;line-height:1.75;">
+      The technical differentiation is real and it's specific. Global models weren't built for Indian languages, they were extended to cover them. That's a different product. The question is whether the current messaging communicates that in a way a developer, mid-evaluation, actually feels.
+    </p>
+    <div class="audit-grid reveal">
+
+      <div class="audit-card problem">
+        <span class="audit-tag">Current gap</span>
+        <h4>The sovereign AI frame leads</h4>
+        <p>Opening with "India's full-stack sovereign AI platform" is the right message for a government tender or an enterprise pitch deck. It's the wrong message for a developer who's on the fence about switching from Whisper. They're not thinking about data sovereignty. They're thinking about word error rate, latency on a 4G connection, and whether the API docs have a Python snippet that runs on the first try.</p>
+        <div class="audit-copy">"India's full-stack sovereign AI platform."</div>
+      </div>
+
+      <div class="audit-card fixed">
+        <span class="audit-tag">What I'd try instead</span>
+        <h4>Lead with the token cost argument</h4>
+        <p>Global models need 4 to 8x more tokens to process Indian scripts compared to English. That's not a footnote, it's money leaving the table every time a developer processes Hindi or Tamil through GPT-4. That's the hook. Not patriotism. Not national ambition. A real, provable cost that compounds every time someone calls the API.</p>
+        <div class="audit-copy">"You're paying GPT-4 token prices to process text it wasn't actually built for. Saaras was."</div>
+      </div>
+
+      <div class="audit-card problem">
+        <span class="audit-tag">Current gap</span>
+        <h4>One page, three different audiences</h4>
+        <p>The API landing is trying to speak to indie developers, enterprise buyers, and government teams at once. "Multilingual cart recovery agents" and "population-scale sovereign deployment" are not the same conversation. Trying to have both at once means neither group feels like the page was written for them. That's a conversion problem, not a product problem.</p>
+      </div>
+
+      <div class="audit-card fixed">
+        <span class="audit-tag">What I'd try instead</span>
+        <h4>Segment the first-click experience</h4>
+        <p>A developer's first question is "does this work on my use case?" An enterprise buyer's first question is "can I trust this with production data?" Those two conversations can't start from the same headline. The fix isn't a bigger page, it's a clearer fork early, even if it's just a two-option entry point: "Building something?" vs "Deploying at scale?"</p>
+      </div>
+
+    </div>
+    <div class="callout reveal" style="margin-top:18px;">
+      <strong>One thing that's being underplayed:</strong> Sarvam open-sourced Sarvam-30B and 105B under Apache 2.0 in early 2026. That's a genuinely strong developer trust signal. The fact that you can pull the weights off Hugging Face and self-host directly addresses the vendor lock-in objection before it gets voiced. That should be front-page on the developer docs, not buried.
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section class="section" id="personas">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="sec-num">02 /</div>
+      <h2 class="sec-title">Who's <em>actually building</em> on the API</h2>
+    </div>
+    <p class="reveal" style="max-width:560px;color:var(--ink3);font-size:15px;margin-bottom:24px;line-height:1.75;">
+      Three distinct customer types keep showing up across Sarvam's enterprise roster and developer community. Each enters with a different question, runs into a different wall, and needs a different conversation to get over it.
+    </p>
+    <div class="persona-tabs reveal" id="pTabs">
+      <button class="ptab active" onclick="switchPersona('indie',this)">Indie Dev / Startup</button>
+      <button class="ptab" onclick="switchPersona('ent',this)">Enterprise Builder</button>
+      <button class="ptab" onclick="switchPersona('pub',this)">Public Sector / Gov</button>
+    </div>
+
+    <div class="persona-pane active" id="persona-indie">
+      <div class="p-card">
+        <div class="p-card-label">Who they are</div>
+        <h4>The developer building something voice-first for India</h4>
+        <p>Solo or small team. Shipping an app where English voice interfaces feel wrong to the people using them. They've tried Whisper or Google STT. Fine on clear English. Starts falling apart the moment a user speaks in Hinglish, has a Bihari accent, or is calling from a noisy room on a 3G connection. They're not anti-Sarvam. They just haven't heard of it yet.</p>
+        <div class="p-tag-row">
+          <span class="p-tag">Voice apps</span>
+          <span class="p-tag">Code-mixing</span>
+          <span class="p-tag">Cost-sensitive</span>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-card-label">What actually moves them</div>
+        <h4>Proof before commitment</h4>
+        <ul>
+          <li>A free tier or generous trial that doesn't start a billing conversation before they've seen a single API response</li>
+          <li>A working code snippet in Python or JS that produces a result in under 5 minutes</li>
+          <li>Benchmark numbers they can screenshot and paste into Slack</li>
+          <li>Somewhere to ask "why is Saaras doing this on Kannada audio" and get an answer from an actual engineer, not a support bot</li>
+        </ul>
+        <p style="margin-top:10px;">The Sarvam Startup Program is exactly the right product for this segment. The activation problem is awareness: most indie developers have never come across it.</p>
+        <div class="p-tag-row">
+          <span class="p-tag teal">Free tier</span>
+          <span class="p-tag teal">Community support</span>
+          <span class="p-tag teal">Fast first call</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-pane" id="persona-ent">
+      <div class="p-card">
+        <div class="p-card-label">Who they are</div>
+        <h4>The tech lead at a mid-to-large Indian enterprise</h4>
+        <p>Think a team at Tata Capital or IDFC building a customer-facing voice layer. They're on a global vendor right now. Product works, mostly. But the accuracy on regional inputs is consistently off. Every support ticket that says "the model didn't understand this" eventually lands on their desk. They're not looking to rip and replace. They're looking for a reason to run a parallel evaluation.</p>
+        <div class="p-tag-row">
+          <span class="p-tag">BFSI / Fintech</span>
+          <span class="p-tag">Production scale</span>
+          <span class="p-tag">Data residency</span>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-card-label">What actually moves them</div>
+        <h4>A low-risk path to a real evaluation</h4>
+        <ul>
+          <li>A side-by-side accuracy comparison on their own audio data, not a lab benchmark</li>
+          <li>A straight answer on where audio gets processed and what leaves India (on-prem option is a genuine differentiator here, not just a feature)</li>
+          <li>References from companies in adjacent sectors who've already made the switch</li>
+          <li>An integration path that doesn't require rebuilding from scratch</li>
+        </ul>
+        <div class="p-tag-row">
+          <span class="p-tag teal">On-prem option</span>
+          <span class="p-tag teal">Compliance ready</span>
+          <span class="p-tag teal">Migration support</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-pane" id="persona-pub">
+      <div class="p-card">
+        <div class="p-card-label">Who they are</div>
+        <h4>Implementation teams at public institutions</h4>
+        <p>SBI Life, LIC, government scheme delivery teams. They operate at a scale where "works most of the time" is not a success criterion. They need something that handles regional dialects, runs in low-connectivity environments, and can be audited. For them, "built in India, processed in India" is not a positioning line. It's an actual procurement checkbox.</p>
+        <div class="p-tag-row">
+          <span class="p-tag">Population scale</span>
+          <span class="p-tag">Indic dialects</span>
+          <span class="p-tag">Sovereign mandate</span>
+        </div>
+      </div>
+      <div class="p-card">
+        <div class="p-card-label">What actually moves them</div>
+        <h4>Confidence in the infrastructure, not the model alone</h4>
+        <ul>
+          <li>Proof of production deployment at comparable scale. The existing government partnerships are the right reference point here</li>
+          <li>Sarvam-Edge's offline capability is particularly relevant: voice agents that work without internet in tier-2 and tier-3 districts are a very different value prop from cloud-only competitors</li>
+          <li>Compliance documentation, or at minimum a roadmap toward it</li>
+          <li>Pricing that doesn't require a usage-based billing approval through three layers of government finance</li>
+        </ul>
+        <div class="p-tag-row">
+          <span class="p-tag teal">Offline mode</span>
+          <span class="p-tag teal">Sovereign infra</span>
+          <span class="p-tag teal">Fixed pricing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GTM BRIEF -->
+<section class="section" id="gtm">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="sec-num">03 /</div>
+      <h2 class="sec-title">GTM brief: <em>Model API</em></h2>
+    </div>
+    <div class="callout reveal">
+      <strong>Where Sarvam sits right now:</strong> The 14-day launch campaign in early 2026 did real work on brand awareness. Open-sourcing the 30B and 105B models gave developers a reason to take it seriously. The question the GTM motion now has to answer is: how does that awareness actually convert to active API users?
+    </div>
+    <div style="margin-top:24px;">
+      <div class="gtm-row reveal">
+        <div class="gtm-label">Primary goal</div>
+        <div class="gtm-body"><p>Get developers from "heard of Sarvam" to "running a real integration" within two weeks of first contact. The secondary goal is building a feedback loop that gives the research team useful signal, because the GTM function here is the closest thing to a real-time read on what the models are actually getting wrong in production.</p></div>
+      </div>
+      <div class="gtm-divider"></div>
+      <div class="gtm-row reveal">
+        <div class="gtm-label">Positioning anchor</div>
+        <div class="gtm-body"><p><strong>For Indian language workloads, Sarvam is the only API built on the right data from day one.</strong> Not fine-tuned on Indic data, not a multilingual model where Hindi is language 47 of 50. Built for it. The token efficiency argument is the provable, concrete version of this: 4 to 8x fewer tokens per word for Indian scripts means real cost savings at any meaningful volume. That's the line to lead with, not the sovereignty narrative.</p></div>
+      </div>
+      <div class="gtm-divider"></div>
+      <div class="gtm-row reveal">
+        <div class="gtm-label">Developer motion</div>
+        <div class="gtm-body"><p>Make the first 10 minutes frictionless. API key in under 2 minutes. A code snippet in the docs that actually runs. A benchmark page showing Saaras vs Whisper on a real Hinglish audio sample, not a synthetic one. The Sarvam Startup Program is an underused lever here: 6 to 12 months of API credits removes the cost objection entirely for early-stage teams, but most indie developers have never come across it.</p></div>
+      </div>
+      <div class="gtm-divider"></div>
+      <div class="gtm-row reveal">
+        <div class="gtm-label">Enterprise motion</div>
+        <div class="gtm-body"><p>The named enterprise partnerships (Tata Capital, SBI Life, CRED, IDFC, LIC) are proof points that deserve more surface area in enterprise-facing materials than they currently get. The on-premises deployment option is a genuine differentiator for regulated industries, most global API providers simply can't offer it. The motion here is reference-led: one enterprise customer talking candidly about why they switched is worth more than any product page.</p></div>
+      </div>
+      <div class="gtm-divider"></div>
+      <div class="gtm-row reveal">
+        <div class="gtm-label">Window to act in</div>
+        <div class="gtm-body"><p>Competitors are fine-tuning global models on Indian data and calling them "Indic-native." The built-from-scratch credibility is a genuine differentiator right now, while the open-source release is fresh and the sovereign AI story has national momentum. That's not a permanent moat. It's a 12 to 18 month window to build density in the developer community before the messaging gap closes on the competitive side.</p></div>
+      </div>
+      <div class="gtm-divider"></div>
+      <div class="gtm-row reveal">
+        <div class="gtm-label">First thing I'd do</div>
+        <div class="gtm-body"><p>Run 10 structured calls with current API users. Not a satisfaction survey, actual 30-minute conversations. Three questions I'd centre them around: what were they using before Sarvam, what pushed them to try it, and what's the first thing they wish worked differently. That signal feeds the research team directly. And it gives the GTM team the exact words customers use to describe the problem, which is always better than the words you come up with in a brief.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COPY SAMPLES -->
+<section class="section" id="copy">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="sec-num">04 /</div>
+      <h2 class="sec-title">Copy that <em>does something</em></h2>
+    </div>
+    <p class="reveal" style="max-width:560px;color:var(--ink3);font-size:15px;margin-bottom:24px;line-height:1.75;">
+      Two audiences, two different emotional registers. A developer needs to feel like this won't waste their time. An enterprise buyer needs to feel like the risk of switching is smaller than the cost of staying.
+    </p>
+    <div class="copy-tabs reveal">
+      <button class="ctab active" onclick="switchCopy('dev',this)">Developer-facing</button>
+      <button class="ctab" onclick="switchCopy('ent',this)">Enterprise-facing</button>
+    </div>
+
+    <div class="copy-pane active" id="copy-dev">
+      <div class="copy-block reveal">
+        <div class="copy-block-label">API homepage · Hero</div>
+        <h4>An Indian language API that was actually built for Indian languages.</h4>
+        <p>Not fine-tuned. Not bolted on. Saaras was trained on over a million hours of multilingual Indian audio across all 22 official languages. Bulbul ships 39 distinct voices across 11 languages, regional accents included. The 30B and 105B models were trained from scratch on Indian data and are open-sourced under Apache 2.0. Get an API key and run your first call in under 2 minutes.</p>
+        <div class="cta-line">Get your API key &#8594;</div>
+        <div class="copy-note">Note: Leads with the built-for-India differentiation rather than the sovereignty frame. The open-source mention takes care of the vendor lock-in objection before anyone has to ask.</div>
+      </div>
+      <div class="copy-block reveal">
+        <div class="copy-block-label">Saaras (ASR) · Product description</div>
+        <h4>Saaras hears what other models gloss over.</h4>
+        <p>Most ASR is built for clear, enunciated speech in one language. Your users don't talk like that. Saaras handles code-mixing, regional accents, and the kind of overlapping speech that's completely normal in an actual Indian conversation, across all 22 official languages and English. Streaming for real-time applications, batch for everything else. If your users sound like India actually sounds, Saaras is the right call.</p>
+        <div class="cta-line">See benchmarks &#8594;</div>
+      </div>
+      <div class="copy-block reveal">
+        <div class="copy-block-label">Startup Program · CTA card</div>
+        <h4>Building something for India? Your first year of API access is covered.</h4>
+        <p>The Sarvam Startup Program gives selected early-stage teams 6 to 12 months of API credits, direct engineering support, and access to every model we ship. No usage caps during onboarding. No generic support queue. The only thing we care about: you're building something real for real Indian users.</p>
+        <div class="cta-line">Apply to the Startup Program &#8594;</div>
+        <div class="copy-note">Note: "The only thing we care about" does quiet work here. It filters for the right applicants while making every qualified developer feel like they belong in the program.</div>
+      </div>
+    </div>
+
+    <div class="copy-pane" id="copy-ent">
+      <div class="copy-block reveal">
+        <div class="copy-block-label">Enterprise landing · Hero</div>
+        <h4>The AI infrastructure India's largest enterprises are already running on.</h4>
+        <p>Tata Capital, SBI Life, CRED, IDFC, LIC. If you're in BFSI, healthcare, or government services, the organisations you benchmark against have already made the call. Speech-to-text, text-to-speech, document intelligence, and frontier LLMs, all deployable on Sarvam Cloud, your private VPC, or fully on-premises. Your data doesn't leave India unless you decide it does.</p>
+        <div class="cta-line">Talk to the enterprise team &#8594;</div>
+        <div class="copy-note">Note: Opens with vertical-specific social proof rather than product features. "Unless you decide it does" is precise on purpose: it signals control without making a data residency claim that needs a legal footnote.</div>
+      </div>
+      <div class="copy-block reveal">
+        <div class="copy-block-label">On-premises deployment · Feature callout</div>
+        <h4>Your models, your servers, your compliance team's peace of mind.</h4>
+        <p>Regulated industries often can't route audio or documents through a third-party API, even a good one. Sarvam's on-premises deployment option means the models run inside your own infrastructure. No egress, no external processing, no exceptions to your data governance policy. We handle model updates. You own the data flow entirely.</p>
+        <div class="cta-line">Request an on-premises evaluation &#8594;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEEDBACK LOOP -->
+<section class="section" id="feedback">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="sec-num">05 /</div>
+      <h2 class="sec-title">The feedback loop: <em>customer signal to research team</em></h2>
+    </div>
+    <p class="reveal" style="max-width:580px;color:var(--ink3);font-size:15px;margin-bottom:28px;line-height:1.75;">
+      One of the things that makes this GTM role unusual is that it sits directly between customers and the research team. Done well, that's a function that makes the product better, not just one that sells it. Here's how I'd structure it.
+    </p>
+    <div class="feedback-card reveal">
+      <div class="ficon a">&#x1F9D1;&#x200D;&#x1F4BB;</div>
+      <div>
+        <h4>Developer-reported errors</h4>
+        <p>A developer files a report: "Saaras is returning garbage on Marathi audio from this device type." That's raw signal. My job is to turn it into something a researcher can act on: the exact audio sample, device specs, language variant, what they expected vs what they got, and how often it happens. A one-line "it doesn't work on Marathi" opens no investigation. A five-field bug report with a sample attached opens one.</p>
+        <div class="flow">
+          <span class="fstep">Customer complaint</span>
+          <span class="farr">&#8594;</span>
+          <span class="fstep">Structured reproduction</span>
+          <span class="farr">&#8594;</span>
+          <span class="fstep">Prioritised research ticket</span>
+          <span class="farr">&#8594;</span>
+          <span class="fstep">Closed loop to customer</span>
+        </div>
+      </div>
+    </div>
+    <div class="feedback-card reveal">
+      <div class="ficon b">&#x1F3E2;</div>
+      <div>
+        <h4>Spotting the patterns across accounts</h4>
+        <p>If three enterprise customers in BFSI independently flag that Bulbul sounds unnatural on specific financial terms like AMC, SIP, or LTCG, that's not three separate complaints. That's a domain vocabulary gap that's almost certainly affecting every BFSI integration. The GTM team is the only function that sees across accounts. Catching that pattern and surfacing it to research before it becomes a churn signal is exactly where this role creates leverage for the engineering side.</p>
+        <div class="flow">
+          <span class="fstep">Account A feedback</span>
+          <span class="farr">+</span>
+          <span class="fstep">Account B feedback</span>
+          <span class="farr">+</span>
+          <span class="fstep">Account C feedback</span>
+          <span class="farr">&#8594;</span>
+          <span class="fstep">Cross-account pattern brief</span>
+        </div>
+      </div>
+    </div>
+    <div class="feedback-card reveal">
+      <div class="ficon c">&#x1F504;</div>
+      <div>
+        <h4>What "closing the loop" actually looks like</h4>
+        <p>Research fixes a gap. GTM tells the customer: here's what changed, here's how to test it, here's the updated benchmark. That's not a support email. That's retention. A customer who reported a problem and then got a changelog note that references their specific use case is a customer who stays, and probably one who mentions it in the developer community. The feedback loop is also a content loop, if you're paying attention.</p>
+        <div class="flow">
+          <span class="fstep">Research ships fix</span>
+          <span class="farr">&#8594;</span>
+          <span class="fstep">Personalised update to customer</span>
+          <span class="farr">&#8594;</span>
+          <span class="fstep">Community post / case study</span>
+        </div>
+      </div>
+    </div>
+    <div class="callout reveal">
+      <strong>A side note on the Discord:</strong> the Sarvam developer Discord is a real-time signal feed that most GTM teams treat as a support queue. I'd read it like a product researcher. Which complaints keep coming back. Which feature requests get the most reactions. Which integrations people are building that nobody planned for. That data is already there, it just needs someone to be looking for it.
+    </div>
+  </div>
+</section>
+
+<!-- OTHER RELEVANT WORK -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="sec-header reveal">
+      <div class="sec-num">06 /</div>
+      <h2 class="sec-title">Other <em>relevant work</em></h2>
+    </div>
+    <p class="reveal" style="max-width:540px;color:var(--ink3);font-size:15px;margin-bottom:24px;line-height:1.75;">
+      Picked for what they share with the Sarvam context: developer-facing API GTM, technical products with multiple distinct audiences, and the challenge of making complex infrastructure feel legible to the person who's deciding whether to use it.
+    </p>
+    <div class="work-grid reveal">
+      <a href="https://bhanuexcalibur.github.io/Canonical/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">GTM &middot; Developer / IoT infra</div>
+        <h4>Canonical &middot; Ubuntu IoT &amp; Embedded</h4>
+        <p>Full GTM brief, messaging audit, and copy across three technical buyer personas. Structurally the closest parallel to Sarvam: one API platform, multiple audiences, and a credibility gap to close before the product conversation can start.</p>
+        <span class="wcard-arr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Shippo/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">GTM &middot; Developer API / Logistics</div>
+        <h4>Shippo &middot; API Positioning</h4>
+        <p>Messaging and GTM for a developer-first API product with an audience that spans indie developers and enterprise ops teams. Same spectrum as the Sarvam developer-to-enterprise range, different vertical.</p>
+        <span class="wcard-arr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Stripe/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">GTM &middot; Pricing narrative / Fintech infra</div>
+        <h4>Stripe &middot; Pricing PMM</h4>
+        <p>Pricing narrative audit and segment copy. The developer onboarding work is most applicable here: how do you get someone from "evaluating" to "first successful API call" in a way that builds a habit rather than just completing a task?</p>
+        <span class="wcard-arr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/RelayFi_PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">GTM &middot; Persona mapping / SMB</div>
+        <h4>Relay Financial &middot; Full PoW</h4>
+        <p>Persona mapping, copy, and GTM brief across three buyer types. The persona work is the most transferable thing here: different emotional registers for the same product, where the wrong register in the wrong place is worse than saying nothing.</p>
+        <span class="wcard-arr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Veeva/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">GTM &middot; Enterprise SaaS / Life sciences</div>
+        <h4>Veeva &middot; Enterprise Positioning</h4>
+        <p>Enterprise GTM for a regulated industry software platform. The compliance and data residency sections map closely to what Sarvam's enterprise story needs to do: the product is strong, and the buyer's biggest objection is risk, not capability.</p>
+        <span class="wcard-arr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Continuous/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Messaging &middot; Technical B2B SaaS</div>
+        <h4>Continuous &middot; Developer Messaging</h4>
+        <p>Messaging rewrite for a technical product where the audience has usually already built their own version of what you're selling. Answering "why Sarvam instead of rolling your own multilingual setup" is the same genre of problem.</p>
+        <span class="wcard-arr">&#8594;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<div class="wrap">
+  <div class="sig reveal">
+    <div>
+      <div class="sig-name">Bhanu <em>Kumar</em></div>
+      <div class="sig-det">
+        <a href="mailto:bhanukumar0902@gmail.com">bhanukumar0902@gmail.com</a><br>
+        <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">linkedin.com/in/bhanuexcalibur</a>
+      </div>
+    </div>
+    <div class="sig-btns">
+      <a href="mailto:bhanukumar0902@gmail.com" class="btn-pri">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="https://drive.google.com/file/d/1hSGdyx-nC1bVGtiydTvZmWfCejqB2R8B/view" target="_blank" rel="noopener" class="btn-sec">Full resume &#8594;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// reading progress
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('rbar').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+});
+
+// reveal on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// persona tabs
+function switchPersona(id,btn){
+  document.querySelectorAll('.persona-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('persona-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// copy tabs
+function switchCopy(id,btn){
+  document.querySelectorAll('.copy-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ctab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('copy-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// mobile menu
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('mobileMenu');
+  const ham=document.getElementById('hamburger');
+  if(menu.classList.contains('open')&&!menu.contains(e.target)&&!ham.contains(e.target)){
+    menu.classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
